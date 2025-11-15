@@ -1,0 +1,82 @@
+
+Action: file_editor str_replace /app/frontend/src/pages/POSMain.jsx --old-str "      {/* Header */}
+      <div className=\"bg-gradient-to-r from-[#122168] to-[#36609A] text-white px-6 py-4 shadow-lg\">
+        <div className=\"flex items-center justify-between\">
+          <div className=\"flex items-center gap-4\">
+            <h1 className=\"text-2xl font-bold\">POSLite</h1>
+            <span className=\"text-sm opacity-90\">by ESB</span>
+          </div>
+          
+          <div className=\"flex items-center gap-6\">
+            <div className=\"flex items-center gap-2\">
+              <Calendar className=\"h-4 w-4\" />
+              <span className=\"text-sm\">{formatDate(currentTime)}</span>
+            </div>
+            <div className=\"flex items-center gap-2\">
+              <Clock className=\"h-4 w-4\" />
+              <span className=\"text-sm font-mono\">{formatTime(currentTime)}</span>
+            </div>
+            <div className=\"flex items-center gap-2 bg-white/10 px-3 py-2 rounded-lg\">
+              <User className=\"h-4 w-4\" />
+              <span className=\"text-sm\">Kasir 1</span>
+            </div>
+          </div>
+        </div>
+      </div>" --new-str "      {/* Header */}
+      <div className=\"bg-gradient-to-r from-[#122168] to-[#36609A] text-white px-6 py-4 shadow-lg\">
+        <div className=\"flex items-center justify-between\">
+          <div className=\"flex items-center gap-4\">
+            <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
+              <SheetTrigger asChild>
+                <Button variant=\"ghost\" size=\"icon\" className=\"text-white hover:bg-white/10\">
+                  <Menu className=\"h-6 w-6\" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side=\"left\" className=\"w-80\">
+                <SheetHeader>
+                  <SheetTitle className=\"text-2xl font-bold text-[#122168]\">POSLite Menu</SheetTitle>
+                </SheetHeader>
+                <div className=\"mt-6 space-y-2\">
+                  {[
+                    { icon: LayoutGrid, label: 'POS', path: '/' },
+                    { icon: Users, label: 'Manajemen Meja', path: '/tables' },
+                    { icon: Package, label: 'Manajemen Produk', path: '/products' },
+                    { icon: FileText, label: 'Laporan', path: '/reports' },
+                    { icon: SettingsIcon, label: 'Pengaturan', path: '/settings' }
+                  ].map(({ icon: Icon, label, path }) => (
+                    <Button
+                      key={path}
+                      variant=\"ghost\"
+                      className=\"w-full justify-start hover:bg-[#36609A]/10\"
+                      onClick={() => {
+                        navigate(path);
+                        setIsMenuOpen(false);
+                      }}
+                    >
+                      <Icon className=\"h-5 w-5 mr-3\" />
+                      {label}
+                    </Button>
+                  ))}
+                </div>
+              </SheetContent>
+            </Sheet>
+            <h1 className=\"text-2xl font-bold\">POSLite</h1>
+            <span className=\"text-sm opacity-90\">by ESB</span>
+          </div>
+          
+          <div className=\"flex items-center gap-6\">
+            <div className=\"flex items-center gap-2\">
+              <Calendar className=\"h-4 w-4\" />
+              <span className=\"text-sm\">{formatDate(currentTime)}</span>
+            </div>
+            <div className=\"flex items-center gap-2\">
+              <Clock className=\"h-4 w-4\" />
+              <span className=\"text-sm font-mono\">{formatTime(currentTime)}</span>
+            </div>
+            <div className=\"flex items-center gap-2 bg-white/10 px-3 py-2 rounded-lg\">
+              <User className=\"h-4 w-4\" />
+              <span className=\"text-sm\">Kasir 1</span>
+            </div>
+          </div>
+        </div>
+      </div>"
